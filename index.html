@@ -1149,6 +1149,24 @@ body{background:var(--pg);color:var(--pg-text);font:15px/1.5 "Inter",system-ui,s
 .app .kmf.tg select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;max-width:380px;font-weight:500}
 .app .tgsub{margin:4px 0 14px;color:var(--muted);font-size:14px}
 .app .note.cur{box-shadow:inset 3px 0 0 var(--accent);padding-left:12px}
+/* ---- full-screen app: the app fills the whole browser window ---- */
+html,body{height:100%;margin:0}
+body{overflow:hidden}
+.bar{display:none}
+.stage{max-width:none;width:100%;height:100%;margin:0;padding:0}
+.app[data-v][data-v]{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;margin:0}
+@media (min-width:901px){
+ .app[data-v][data-v]{height:100vh;height:100dvh;min-height:0}
+ .app[data-v="1"][data-l="side"]{grid-template-rows:minmax(0,1fr)}
+ .app[data-v][data-v] .main{min-height:0}
+ .app[data-v][data-v] #screen{overflow-y:auto;min-height:0}
+ .app[data-v][data-v] .side{overflow-y:auto}
+}
+@media (max-width:900px){
+ body{overflow:auto}
+ .stage{height:auto}
+ .app[data-v][data-v]{height:auto;min-height:100vh;min-height:100dvh}
+}
 </style>
 </head>
 <body>
